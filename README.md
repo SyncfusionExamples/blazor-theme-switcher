@@ -2,15 +2,48 @@
 
 This sample explains about how to switch the Syncfusion themes in the Blazor server application.
 
+## Features
+
+- **Dynamic Theme Switching** - Switches between Syncfusion themes at runtime without rebuilding or redeploying the application.
+- **Multiple Theme Support** - Demonstrates how to apply different Syncfusion themes through a centralized theme selector.
+- **Real-Time Theme Updates** - Instantly updates the appearance of Syncfusion components when a new theme is selected.
+- **Theme Persistence** - Retains the selected theme across page navigation for a consistent user experience.
+- **Blazor Integration** - Showcases theme management within a Blazor application using standard component patterns.
+- **Responsive UI Experience** - Applies themes consistently across desktop, tablet, and mobile devices.
+- **Centralized Theme Management** - Provides a single location for handling theme selection and application-wide styling.
+- **Customizable Appearance** - Allows users to personalize the look and feel of the application based on their preferences.
+- **Syncfusion Component Theming** - Demonstrates seamless theme application across Syncfusion Blazor components.
+- **Modern User Experience** - Enhances application usability by enabling users to switch between visual styles dynamically.
+
 ## Prerequisites
 
-* Visual Studio 2022 (with .NET 10 workload) or .NET 10 SDK
-
-This sample uses the .NET 10 Blazor Web App structure (components under the `Components` folder: `App.razor`, `Routes.razor`, `_Imports.razor`, `Layout` and `Pages` sub-folders) with the latest Syncfusion Blazor NuGet packages.
+* [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later
+* [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) or [Visual Studio Code](https://code.visualstudio.com/)
 
 ## How to run the project
 
+**Visual Studio 2026**:
+
 * Checkout this project to a location in your disk.
-* Open the solution file using the Visual Studio 2022.
-* Restore the NuGet packages by rebuilding the solution.
+* Open the project (`ThemeSwitchSample.csproj`) file.
+* Restore the NuGet packages.
 * Run the project.
+
+**Visual Studio Code**:
+
+* Checkout this project to a location in your disk.
+* Open the repository folder in Visual Studio Code.
+* Open the integrated terminal.
+* Navigate to the repository root.
+
+```bash
+cd blazor-theme-switcher
+dotnet restore
+dotnet run
+```
+
+Open the URL displayed in the terminal after the application starts.
+
+## References
+
+**Documentation**: https://blazor.syncfusion.com/documentation/appearance/dynamic-theme-switching
