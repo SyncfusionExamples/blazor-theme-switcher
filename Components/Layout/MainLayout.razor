@@ -1,8 +1,9 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @inject NavigationManager UrlHelper;
 @using Syncfusion.Blazor.DropDowns;
 @using Syncfusion.Blazor.Buttons;
 @using Microsoft.AspNetCore.WebUtilities
+@inject IJSRuntime JS
 
 <div class="page">
     <div class="sidebar">
@@ -20,9 +21,9 @@
             </div>
             <div>
                 @*Theme mode switcher*@
-                <SfButton @ref="ThemeMode" IsToggle="true" IsPrimary="true" Content="@themeMode" @onclick="OnThemeModeChange"></SfButton>
+                <SfButton IsToggle="true" IsPrimary="true" Content="@themeMode" @onclick="OnThemeModeChange"></SfButton>
             </div>
-            <a href="https://docs.microsoft.com/aspnet/" target="_blank">About</a>
+            <a href="https://docs.microsoft.com/aspnet/" target="_blank" class="about-link">About</a>
         </div>
 
         <div class="content px-4">
@@ -36,6 +37,10 @@
         margin-right: 24px;
     }
 
+    .about-link {
+        margin-left: auto;
+    }
+
     .dark-bg,
     .top-row.dark-bg {
         background: #000000;
@@ -45,7 +50,6 @@
     private string darkClass;
     private string themeName;
     private string themeMode;
-    protected SfButton ThemeMode { get; set; }
 
     public class ThemeDetails
     {
@@ -61,24 +65,35 @@
     /// <summary>
     /// The switcher OnChange event handler.
     /// </summary>
-    public void OnThemeChange(ChangeEventArgs<string, ThemeDetails> args)
+    public async Task OnThemeChange(ChangeEventArgs<string, ThemeDetails> args)
     {
-        var theme = GetThemeName();
-        if (theme != args.ItemData.ID)
+        var currentTheme = GetThemeName();
+        var darkSuffix = currentTheme.EndsWith("-dark", StringComparison.Ordinal) ? "-dark" : string.Empty;
+        var newTheme = args.ItemData.ID + darkSuffix;
+        if (currentTheme != newTheme)
         {
-            var themeMode = theme.Contains("-dark") ? "-dark" : string.Empty;
-            UrlHelper.NavigateTo(GetUri(args.ItemData.ID + themeMode), true);
+            await ApplyThemeAsync(newTheme);
         }
     }
 
     /// <summary>
     /// The mode switcher OnClick event handler.
     /// </summary>
-    public void OnThemeModeChange()
+    public async Task OnThemeModeChange()
     {
-        var theme = GetThemeName().Replace("-dark", string.Empty);
-        theme += (ThemeMode.Content == "Dark" ? "-dark" : string.Empty);
-        UrlHelper.NavigateTo(GetUri(theme), true);
+        var theme = GetThemeName();
+        var isDark = theme.EndsWith("-dark", StringComparison.Ordinal);
+        var baseTheme = isDark ? theme[..^5] : theme;
+        await ApplyThemeAsync(isDark ? baseTheme : baseTheme + "-dark");
+    }
+
+    private async Task ApplyThemeAsync(string theme)
+    {
+        await JS.InvokeVoidAsync("themeSwitcher.setTheme", theme);
+        darkClass = theme.EndsWith("-dark", StringComparison.Ordinal) ? "dark-bg" : string.Empty;
+        themeMode = darkClass.Length > 0 ? "Light" : "Dark";
+        themeName = theme.StartsWith("bootstrap", StringComparison.Ordinal) ? "bootstrap" : "material";
+        UrlHelper.NavigateTo(GetUri(theme), replace: true);
     }
 
     /// <summary>
